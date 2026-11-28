@@ -228,7 +228,6 @@ async function executeSearch() {
   const skipDefaults = document.getElementById('opt-skip-defaults').checked;
   const includeSampleDb = document.getElementById('opt-sample-db').checked;
   const hidePasswords = document.getElementById('opt-hide-passwords').checked;
-  const debug = document.getElementById('opt-debug').checked;
 
   // Set loading state
   setLoading(true);
@@ -238,8 +237,7 @@ async function executeSearch() {
     query_type: queryType,
     skip_defaults: skipDefaults,
     include_sample_db: includeSampleDb,
-    hide_passwords: hidePasswords,
-    debug: debug
+    hide_passwords: hidePasswords
   };
 
   try {
