@@ -90,7 +90,7 @@ function setupEventListeners() {
   // Load known breached sample targets for instant verification
   if (btnLoadBreachedSample) {
     btnLoadBreachedSample.addEventListener('click', () => {
-      rawTargetsInput.value = 'sayanchakraborty9@gmail.com\nadmin@evilcorp.com\njohn.smith@gmail.com';
+      rawTargetsInput.value = 'demo.target@gmail.com\nadmin@evilcorp.com\njohn.smith@gmail.com';
       document.getElementById('opt-sample-db').checked = true;
       document.getElementById('opt-skip-defaults').checked = false;
       showToast('Loaded known sample targets (Click Launch OSINT Hunt to scan)');
@@ -158,7 +158,7 @@ function setupEventListeners() {
   if (btnLocalDemo) {
     btnLocalDemo.addEventListener('click', () => {
       document.getElementById('local-cleartext-path').value = 'backend/data/sample_breaches.txt';
-      document.getElementById('local-targets').value = 'sayanchakraborty9@gmail.com\njohn.smith@gmail.com\nadmin@evilcorp.com';
+      document.getElementById('local-targets').value = 'demo.target@gmail.com\njohn.smith@gmail.com\nadmin@evilcorp.com';
       showToast('Loaded demo dump path and targets');
     });
   }

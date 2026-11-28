@@ -1,6 +1,6 @@
 # Sample Local Breach Dump Database for BreachHunter OSINT
 # Format: email:password or email:hash or username:password
-sayanchakraborty9@gmail.com:Collection1_Sample_P@ssw0rd2024
+demo.target@gmail.com:Collection1_Sample_P@ssw0rd2024
 admin@evilcorp.com:P@ssw0rd2024!
 john.smith@gmail.com:SecretPASS123
 test@evilcorp.com:An0therSECRETpassw0rd
