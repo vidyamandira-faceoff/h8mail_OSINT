@@ -97,11 +97,40 @@ function setupEventListeners() {
     });
   }
 
+  // Target input mode switcher (Manual vs File Upload)
+  const modeManualBtn = document.getElementById('mode-manual-btn');
+  const modeFileBtn = document.getElementById('mode-file-btn');
+  const targetManualPanel = document.getElementById('target-manual-panel');
+  const targetFilePanel = document.getElementById('target-file-panel');
+  const targetsFileStatus = document.getElementById('targets-file-status');
+
+  const setTargetInputMode = (mode) => {
+    const isManual = mode === 'manual';
+    if (targetManualPanel) targetManualPanel.style.display = isManual ? 'block' : 'none';
+    if (targetFilePanel) targetFilePanel.style.display = isManual ? 'none' : 'block';
+    if (rawTargetsInput) rawTargetsInput.required = isManual;
+
+    if (modeManualBtn) {
+      modeManualBtn.style.background = isManual ? 'var(--accent-primary, #06b6d4)' : 'transparent';
+      modeManualBtn.style.color = isManual ? '#0f172a' : 'var(--text-muted)';
+    }
+    if (modeFileBtn) {
+      modeFileBtn.style.background = isManual ? 'transparent' : 'var(--accent-primary, #06b6d4)';
+      modeFileBtn.style.color = isManual ? 'var(--text-muted)' : '#0f172a';
+    }
+  };
+
+  if (modeManualBtn) modeManualBtn.addEventListener('click', () => setTargetInputMode('manual'));
+  if (modeFileBtn) modeFileBtn.addEventListener('click', () => setTargetInputMode('file'));
+
   // Clear inputs
   if (btnClear) {
     btnClear.addEventListener('click', () => {
       rawTargetsInput.value = '';
       if (fileInput) fileInput.value = '';
+      if (targetsFileStatus) {
+        targetsFileStatus.innerHTML = 'Select a <code>.txt</code> file containing one target per line.';
+      }
       showToast('Inputs cleared');
     });
   }
@@ -115,6 +144,10 @@ function setupEventListeners() {
       const reader = new FileReader();
       reader.onload = (event) => {
         rawTargetsInput.value = event.target.result;
+        if (targetsFileStatus) {
+          const lineCount = event.target.result.split(/\r?\n/).filter((l) => l.trim()).length;
+          targetsFileStatus.textContent = `Loaded ${file.name} (${lineCount} target${lineCount === 1 ? '' : 's'})`;
+        }
         showToast(`Loaded ${file.name}`);
       };
       reader.readAsText(file);
@@ -227,7 +260,6 @@ async function executeSearch() {
   const queryType = document.getElementById('query-type').value;
   const skipDefaults = document.getElementById('opt-skip-defaults').checked;
   const includeSampleDb = document.getElementById('opt-sample-db').checked;
-  const hidePasswords = document.getElementById('opt-hide-passwords').checked;
 
   // Set loading state
   setLoading(true);
@@ -236,8 +268,7 @@ async function executeSearch() {
     raw_targets: rawTargets,
     query_type: queryType,
     skip_defaults: skipDefaults,
-    include_sample_db: includeSampleDb,
-    hide_passwords: hidePasswords
+    include_sample_db: includeSampleDb
   };
 
   try {

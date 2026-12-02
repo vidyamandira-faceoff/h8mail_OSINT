@@ -237,7 +237,6 @@ class HunterService:
         local_breach_files: Optional[List[str]] = None,
         local_gzip_files: Optional[List[str]] = None,
         include_sample_db: bool = True,
-        hide_passwords: bool = False,
         debug: bool = False,
     ) -> Dict[str, Any]:
         """
@@ -481,8 +480,6 @@ class HunterService:
                 if isinstance(item, tuple) and len(item) >= 2:
                     source = str(item[0])
                     detail = str(item[1])
-                    if hide_passwords and len(detail) > 4:
-                        detail = detail[:4] + "****"
                     findings.append({
                         "source": source,
                         "detail": detail

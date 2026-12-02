@@ -192,7 +192,6 @@ class H8MailWebHandler(BaseHTTPRequestHandler):
             query_type = req_data.get("query_type", "email")
             skip_defaults = bool(req_data.get("skip_defaults", False))
             include_sample_db = bool(req_data.get("include_sample_db", True))
-            hide_passwords = bool(req_data.get("hide_passwords", False))
             custom_keys = req_data.get("api_keys", {})
             local_breach_files = req_data.get("local_breach_files", [])
             local_gzip_files = req_data.get("local_gzip_files", [])
@@ -217,7 +216,6 @@ class H8MailWebHandler(BaseHTTPRequestHandler):
                     local_breach_files=local_breach_files,
                     local_gzip_files=local_gzip_files,
                     include_sample_db=include_sample_db,
-                    hide_passwords=hide_passwords,
                     debug=debug,
                 )
 

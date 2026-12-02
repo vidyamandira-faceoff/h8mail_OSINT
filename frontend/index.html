@@ -68,35 +68,51 @@
         </div>
 
         <form id="hunter-form">
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem;">
-            <div class="form-group" style="margin-bottom: 0;">
-              <label class="form-label" for="query-type">Query Type</label>
-              <select id="query-type" class="select-input">
-                <option value="email" selected>Email Address (Standard)</option>
-                <option value="username">Username</option>
-                <option value="domain">Domain Name</option>
-                <option value="ip">IP Address</option>
-                <option value="hash">Password Hash</option>
-              </select>
-            </div>
-
-            <div class="form-group" style="margin-bottom: 0;">
-              <label class="form-label">Or Upload Targets File (.txt)</label>
-              <input type="file" id="targets-file-input" accept=".txt" class="input-text">
-            </div>
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label class="form-label" for="query-type">Query Type</label>
+            <select id="query-type" class="select-input">
+              <option value="email" selected>Email Address (Standard)</option>
+              <option value="username">Username</option>
+              <option value="domain">Domain Name</option>
+              <option value="ip">IP Address</option>
+              <option value="hash">Password Hash</option>
+            </select>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="raw-targets">
-              Target(s) to Scan <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(One email/target per line or comma-separated)</span>
-            </label>
-            <textarea 
-              id="raw-targets" 
-              class="textarea-input" 
-              style="min-height: 120px; font-family: var(--font-mono); font-size: 0.9rem;"
-              placeholder="example@gmail.com&#10;test@example.com&#10;demo.target@gmail.com"
-              required
-            ></textarea>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; gap: 0.75rem; flex-wrap: wrap;">
+              <label class="form-label" for="raw-targets" style="margin-bottom: 0;">
+                Target Input <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">(Choose one method)</span>
+              </label>
+              <div class="input-mode-tabs" role="tablist" aria-label="Target input method" style="display: inline-flex; background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border-color); border-radius: 8px; padding: 3px; gap: 4px;">
+                <button type="button" id="mode-manual-btn" class="mode-tab-btn active" data-mode="manual" style="padding: 0.35rem 0.75rem; font-size: 0.8rem; font-weight: 600; border: none; border-radius: 6px; cursor: pointer; background: var(--accent-primary, #06b6d4); color: #0f172a; transition: all 0.15s ease;">
+                  Enter Manually
+                </button>
+                <button type="button" id="mode-file-btn" class="mode-tab-btn" data-mode="file" style="padding: 0.35rem 0.75rem; font-size: 0.8rem; font-weight: 600; border: none; border-radius: 6px; cursor: pointer; background: transparent; color: var(--text-muted); transition: all 0.15s ease;">
+                  Upload File (.txt)
+                </button>
+              </div>
+            </div>
+
+            <div id="target-manual-panel">
+              <textarea 
+                id="raw-targets" 
+                class="textarea-input" 
+                style="min-height: 120px; font-family: var(--font-mono); font-size: 0.9rem;"
+                placeholder="example@gmail.com&#10;test@example.com&#10;demo.target@gmail.com"
+                required
+              ></textarea>
+              <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.35rem;">One email/target per line or comma-separated</div>
+            </div>
+
+            <div id="target-file-panel" style="display: none;">
+              <div style="border: 1px dashed var(--border-color); border-radius: 8px; padding: 1.25rem; background: rgba(15, 23, 42, 0.45); text-align: center;">
+                <input type="file" id="targets-file-input" accept=".txt" class="input-text" style="max-width: 100%;">
+                <div id="targets-file-status" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                  Select a <code>.txt</code> file containing one target per line.
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- Configuration & Options Grid -->
@@ -117,13 +133,6 @@
               </div>
             </label>
 
-            <label class="checkbox-card">
-              <input type="checkbox" id="opt-hide-passwords">
-              <div>
-                <strong>Mask Sensitive Passwords (--hide)</strong>
-                <div class="subtext">Obfuscates leaked passwords (shows only first 4 chars)</div>
-              </div>
-            </label>
           </div>
 
           <div class="button-bar" style="display: flex; justify-content: flex-end;">
